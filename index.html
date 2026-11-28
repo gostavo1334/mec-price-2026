@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Metfone Express - STA Pricing & Full P&L (1-Screen Fit for Word)</title>
+  <title>Metfone Express - STA Pricing v17</title>
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +42,8 @@
       --danger: #b91c1c;
       --danger-light: #fee2e2;
       --warning: #b45309;
+      --info: #1d4ed8;
+      --purple: #7e22ce;
 
       --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
       --radius: 10px;
@@ -395,6 +397,8 @@
     .custom-ratio-input-box.show {
       display: flex;
     }
+
+
 
     .panel-callout {
       background: var(--gray-50);
@@ -793,6 +797,129 @@
       font-size: 1rem;
     }
 
+
+    /* ======================================================== */
+    /* MOBILE (iPhone) LAYOUT – v17                              */
+    /* ======================================================== */
+    .m-tabs, .m-summary, .m-show { display: none; }
+
+    @media (max-width: 640px) {
+      body { height: auto; background: #fff; }
+      .m-hide { display: none !important; }
+      .m-show { display: inline; }
+
+      /* Navbar: compact, icon-only actions */
+      .navbar { padding: 0.3rem 0.6rem; padding-top: calc(0.3rem + env(safe-area-inset-top)); }
+      .brand-logo { width: 26px; height: 26px; font-size: 12px; border-radius: 6px; }
+      .brand-text h1 { font-size: 0.82rem; }
+      .brand-text span { display: none; }
+      .scale-controls { display: none; }
+      .nav-actions { gap: 5px; }
+      .nav-actions .btn { padding: 0.32rem 0.55rem; font-size: 0; gap: 0; }
+      .nav-actions .btn i { font-size: 0.85rem; }
+
+      /* Tabs */
+      .m-tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        position: sticky; top: 42px; z-index: 999;
+        background: #fff; padding: 5px 8px; border-bottom: 1px solid var(--gray-200);
+      }
+      .m-tab {
+        border: 1.2px solid var(--gray-300); background: #fff; color: var(--gray-700);
+        border-radius: 7px; padding: 0.4rem 0; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      }
+      .m-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+      .container { margin: 0; padding: 0 8px 12px; transform: none !important; }
+      .workspace-layout { display: block; }
+      body:not(.m-show-result) .word-canvas-wrapper { display: none; }
+      body.m-show-result .control-panel { display: none; }
+
+      /* ---------- INPUT TAB ---------- */
+      .control-panel { border: none; box-shadow: none; border-radius: 0; }
+      .panel-header { display: none; }
+      .panel-body { padding: 6px 0 0; }
+      .panel-callout { display: none; }
+      .form-group { margin-bottom: 6px; }
+      .form-label { font-size: 0.72rem; margin-bottom: 2px; }
+      .form-label span:last-child { display: none; }
+      .form-control, .form-select { height: 34px; font-size: 16px; padding: 0.25rem 0.55rem; } /* 16px stops iOS auto-zoom */
+      .input-addon { font-size: 0.72rem; }
+      .option-btn { flex-direction: row; gap: 6px; padding: 0.38rem 0.3rem; }
+      .option-btn .title { font-size: 0.74rem; }
+      .option-btn .sub { font-size: 0.62rem; margin: 0; }
+      .dest-option-group { padding: 0.3rem 0.5rem; gap: 2px; }
+      .dest-radio-label { font-size: 0.7rem; }
+      #input-pnp-pct { font-size: 16px !important; height: 30px !important; }
+
+      /* Weight + Price side by side (form-groups 3 & 4 in panel) */
+      .m-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .m-pair .form-group { margin-bottom: 6px; }
+
+      /* Live summary card */
+      .m-summary {
+        display: block; margin-top: 6px; border: 2px solid var(--primary); border-radius: 9px;
+        background: #fff7f7; padding: 6px 8px; cursor: pointer;
+      }
+      .m-sum-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 4px; }
+      .m-sum-top div { display: flex; flex-direction: column; }
+      .m-sum-top span { font-size: 0.58rem; font-weight: 800; color: var(--gray-500); text-transform: uppercase; }
+      .m-sum-top b { font-size: 1.02rem; font-weight: 900; color: var(--gray-900); }
+      .m-sum-top div:first-child b { color: var(--primary); }
+      .m-sum-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+      .m-sum-table th { font-size: 0.62rem; color: var(--gray-500); text-align: right; font-weight: 800; padding: 1px 2px; }
+      .m-sum-table td { padding: 2px; text-align: right; font-weight: 900; font-size: 0.8rem; border-top: 1px solid var(--primary-border); }
+      .m-sum-table td:first-child { text-align: left; font-weight: 700; font-size: 0.64rem; color: var(--gray-700); }
+      .m-sum-table td.pos { color: var(--success); }
+      .m-sum-table td.neg { color: var(--danger); }
+      .m-sum-hint { text-align: right; font-size: 0.62rem; color: var(--primary); font-weight: 800; margin-top: 2px; }
+
+      /* ---------- RESULT TAB ---------- */
+      #word-capture-report { max-width: 100%; border: none; box-shadow: none; border-radius: 0; padding: 6px 0 0; }
+      .report-brand-header { padding-bottom: 4px; margin-bottom: 5px; gap: 6px; }
+      .report-brand-header .title-area h2 { font-size: 0.74rem; }
+      .report-brand-header .title-area span { display: none; }
+      .report-badge-origin { font-size: 0.64rem; padding: 0.18rem 0.45rem; white-space: nowrap; }
+      .report-context-strip { grid-template-columns: repeat(3, 1fr); padding: 4px 6px; gap: 3px 6px; margin-bottom: 5px; }
+      .report-context-strip .item:nth-child(1), .report-context-strip .item:nth-child(5) { display: none; }
+      .report-context-strip .item span { font-size: 0.54rem; }
+      .report-context-strip .item b { font-size: 0.64rem; }
+      .report-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 5px; }
+      .report-kpi-card { padding: 0.28rem 0.5rem; }
+      .report-kpi-card .kpi-label { font-size: 0.56rem; }
+      .report-kpi-card .kpi-val, .report-kpi-card.kpi-card-selling-highlight .kpi-val { font-size: 1.05rem; margin: 0; }
+      .report-kpi-card .kpi-sub { font-size: 0.58rem; line-height: 1.2; }
+      #kpi-route-note { display: none; }
+      .report-pnl-table { margin-bottom: 4px; table-layout: fixed; }
+      .report-pnl-table th { font-size: 0.6rem; padding: 0.2rem 0.3rem; }
+      .report-pnl-table th:first-child { width: 43% !important; }
+      .report-pnl-table td { font-size: 0.68rem; padding: 0.13rem 0.3rem; }
+      .report-pnl-table td[style*="padding-left"] { padding-left: 0.45rem !important; }
+      .report-pnl-table td.row-sub { display: none; }
+      .report-pnl-table tr:has(td.row-sub) { display: none; }
+      .report-pnl-table tr.row-group-head td { font-size: 0.62rem; padding: 0.16rem 0.3rem; }
+      .report-pnl-table tr.row-total-op td, .report-pnl-table tr.row-total-sup td { font-size: 0.7rem; padding: 0.2rem 0.3rem; }
+      .report-pnl-table tr.row-profit-tier1 td, .report-pnl-table tr.row-profit-tier2 td { padding: 0.24rem 0.3rem; }
+      .report-pnl-table tr.row-profit-tier1 td div, .report-pnl-table tr.row-profit-tier2 td div { font-size: 0.66rem !important; line-height: 1.15; }
+      .profit-pill-lg, .profit-pill-xl { min-width: 0; width: 100%; font-size: 0.74rem; padding: 0.14rem 0.1rem; border-radius: 5px; }
+      .profit-pill-xl { font-size: 0.8rem; }
+      .accordion-toggle { font-size: 0.66rem; }
+      .accordion-content > div { grid-template-columns: 1fr !important; }
+      .accordion-content { max-height: none; padding: 0.5rem; }
+      .toast-notification { left: 10px; right: 10px; bottom: 12px; font-size: 0.74rem; }
+
+      /* v17b: tighter result tab so it fits one iPhone screen */
+      .report-context-strip { display: none; }
+      .report-kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+      .report-kpi-card { padding: 0.25rem 0.3rem; border-width: 1px; }
+      .report-kpi-card .kpi-label { font-size: 0.5rem; line-height: 1.15; letter-spacing: 0; }
+      .report-kpi-card .kpi-label i { display: none; }
+      .report-kpi-card .kpi-val, .report-kpi-card.kpi-card-selling-highlight .kpi-val { font-size: 0.9rem; }
+      .report-kpi-card .kpi-sub { display: none; }
+      .report-brand-header .title-area h2 { font-size: 0.78rem; }
+      .report-pnl-table td { font-size: 0.74rem; padding: 0.17rem 0.3rem; }
+    }
+
     @media print {
       body { background: #fff; padding: 0; height: auto; }
       .navbar, .control-panel, .scale-controls, .accordion-toggle, .btn { display: none !important; }
@@ -838,6 +965,12 @@
     </div>
   </header>
 
+  <!-- MOBILE ONLY: tab switcher -->
+  <div class="m-tabs" role="tablist">
+    <button class="m-tab active" id="m-tab-input" onclick="setMobileTab('input')"><i class="fa-solid fa-sliders"></i> Nhập liệu</button>
+    <button class="m-tab" id="m-tab-result" onclick="setMobileTab('result')"><i class="fa-solid fa-chart-column"></i> Kết quả P&amp;L</button>
+  </div>
+
   <main class="container" id="main-view-container">
     <div class="workspace-layout">
 
@@ -860,6 +993,25 @@
             </select>
           </div>
 
+          <!-- Service type: Part III parcel vs Part I/II small parcel -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Service Type (Loại hàng)</span>
+              <span style="font-size: 0.65rem; color: var(--info);">Tariff</span>
+            </label>
+            <div class="delivery-options">
+              <div class="option-btn active" id="btn-svc-parcel" onclick="setServiceType('parcel')">
+                <span class="title"><i class="fa-solid fa-box"></i> Parcel</span>
+                <span class="sub">Part III · Hàng kiện</span>
+              </div>
+              <div class="option-btn" id="btn-svc-small" onclick="setServiceType('small')">
+                <span class="title"><i class="fa-solid fa-envelope"></i> Small parcel</span>
+                <span class="sub">Part I / II · Hàng nhỏ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-pair">
           <!-- 2. Weight (kg) -->
           <div class="form-group">
             <label class="form-label" for="input-weight">
@@ -875,12 +1027,31 @@
           <!-- 3. Price want to sell (Point to Point) (USD) -->
           <div class="form-group">
             <label class="form-label" for="input-p2p-price">
-              <span>3. Price want to sell (Point to Point)</span>
+              <span>3. Price<span class="m-hide"> want to sell (Point to Point)</span><span class="m-show"> P2P (USD)</span></span>
               <span style="font-size: 0.65rem; color: var(--success);">Proposal</span>
             </label>
             <div class="input-addon-wrap">
               <input type="number" step="0.01" min="0" class="form-control" id="input-p2p-price" value="1.30" oninput="calculateSTA()">
               <span class="input-addon">USD</span>
+            </div>
+          </div>
+          </div>
+
+          <!-- Sending method: Home pickup vs Counter drop-off (affects First Mile cost) -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Sending Method (Hình thức gửi)</span>
+              <span style="font-size: 0.65rem; color: var(--purple);">First Mile</span>
+            </label>
+            <div class="delivery-options">
+              <div class="option-btn active" id="btn-pickup-home" onclick="setPickup(true)">
+                <span class="title"><i class="fa-solid fa-person-walking-luggage"></i> Home pickup</span>
+                <span class="sub" id="sub-pickup-home">FM $0.20 + heavy</span>
+              </div>
+              <div class="option-btn" id="btn-pickup-counter" onclick="setPickup(false)">
+                <span class="title"><i class="fa-solid fa-store"></i> At counter</span>
+                <span class="sub" id="sub-pickup-counter">FM $0.04 + heavy</span>
+              </div>
             </div>
           </div>
 
@@ -917,17 +1088,35 @@
                 <input type="radio" name="dest-ratio-type" id="ratio-opt-custom" value="custom" onchange="toggleRatioOption()">
                 <span>Option 2: Custom % to Phnom Penh</span>
               </label>
-              
+
               <div class="custom-ratio-input-box" id="custom-ratio-box">
                 <div class="input-addon-wrap" style="width: 95px;">
-                  <input type="number" min="0" max="100" step="1" class="form-control" id="input-pnp-pct" value="40" oninput="calculateSTA()" style="height: 26px; font-size: 0.78rem; padding-right: 1.5rem;">
+                  <input type="number" min="0" max="100" step="0.1" class="form-control" id="input-pnp-pct" value="40" oninput="calculateSTA()" style="height: 26px; font-size: 0.78rem; padding-right: 1.5rem;">
                   <span class="input-addon" style="font-size: 0.7rem; right: 0.4rem;">%</span>
                 </div>
                 <div style="font-size: 0.68rem; color: var(--gray-600); font-weight: 700;">
                   Phnom Penh &rarr; <span id="label-prov-pct" style="color: var(--primary); font-weight: 900;">60%</span> Provinces
                 </div>
               </div>
+
             </div>
+          </div>
+
+          <!-- MOBILE ONLY: live summary under inputs -->
+          <div class="m-summary" id="m-summary" onclick="setMobileTab('result')">
+            <div class="m-sum-top">
+              <div><span>Final price</span><b id="m-sum-price">$1.55</b></div>
+              <div><span>Discount</span><b id="m-sum-disc">49.2%</b></div>
+              <div><span>Avg public</span><b id="m-sum-avg">$2.56</b></div>
+            </div>
+            <table class="m-sum-table">
+              <thead><tr><th></th><th>1.5T</th><th>3.5T</th><th>8T</th></tr></thead>
+              <tbody>
+                <tr><td>Profit 1 (sau CP hoạt động)</td><td id="m-p1-15"></td><td id="m-p1-35"></td><td id="m-p1-80"></td></tr>
+                <tr><td>Profit 2 (sau toàn bộ CP)</td><td id="m-p2-15"></td><td id="m-p2-35"></td><td id="m-p2-80"></td></tr>
+              </tbody>
+            </table>
+            <div class="m-sum-hint">Chạm để xem P&amp;L chi tiết <i class="fa-solid fa-chevron-right"></i></div>
           </div>
 
           <!-- Ver 6.11 Formulas Callout -->
@@ -937,7 +1126,9 @@
             </div>
             • <b>Discount Rate:</b> <code>1 - (Point-to-Point / Average Tariff)</code>.<br>
             • <b>Tuk tuk Expense:</b> <b>$0.18</b> (&gt;5kg &amp; Home Delivery).<br>
+            • <b>First Mile:</b> Home pickup <b>$0.20</b> (Excel) · At counter <b>$0.04</b> (+ heavy bonus; no tuk tuk for pickup).<br>
             • <b>Middle Mile Sorting:</b> <b>$0.15/bill</b> (including 13th month).<br>
+            • <b>Option 2:</b> X% Phnom Penh, (100−X)% to provinces by real network volume mix.<br>
             • <b>Support Costs:</b> Service Point ($0.17) + Management (10%) + Marketing (3%) + Other (5%).
           </div>
 
@@ -955,7 +1146,7 @@
           <!-- Official Memo Header -->
           <div class="report-brand-header">
             <div class="title-area">
-              <h2>METFONE EXPRESS – STA PRICING &amp; P&L STATEMENT</h2>
+              <h2>METFONE EXPRESS – STA <span class="m-hide">PRICING &amp; </span>P&L<span class="m-hide"> STATEMENT</span></h2>
               <span>STRATEGIC TARGET ACCOUNT BUSINESS CASE EVALUATION</span>
             </div>
             <div class="report-badge-origin" id="rep-origin-pill">
@@ -979,7 +1170,7 @@
               <b id="strip-p2p">$1.30 USD</b>
             </div>
             <div class="item">
-              <span>Home Delivery</span>
+              <span>Pickup / Delivery</span>
               <b id="strip-delivery">Yes (+$0.25 USD)</b>
             </div>
             <div class="item">
@@ -1016,28 +1207,28 @@
           <table class="report-pnl-table">
             <thead>
               <tr>
-                <th style="width: 45%;">COST &amp; REVENUE BREAKDOWN</th>
-                <th class="text-right" style="width: 18.3%;">1.5T TRUCK</th>
-                <th class="text-right" style="width: 18.3%;">3.5T TRUCK</th>
-                <th class="text-right" style="width: 18.4%;">8.0T TRUCK</th>
+                <th style="width: 45%;"><span class="m-hide">COST &amp; REVENUE </span>BREAKDOWN</th>
+                <th class="text-right" style="width: 18.3%;">1.5T<span class="m-hide"> TRUCK</span></th>
+                <th class="text-right" style="width: 18.3%;">3.5T<span class="m-hide"> TRUCK</span></th>
+                <th class="text-right" style="width: 18.4%;">8<span class="m-hide">.0</span>T<span class="m-hide"> TRUCK</span></th>
               </tr>
             </thead>
             <tbody>
               <!-- REVENUE -->
               <tr>
-                <td><b>Net Customer Price (excluding VAT 10%)</b></td>
+                <td><b>Net <span class="m-hide">Customer </span>Price (excl<span class="m-hide">uding</span> VAT<span class="m-hide"> 10%</span>)</b></td>
                 <td class="text-right" id="val-rev-15"><b>$1.41</b></td>
                 <td class="text-right" id="val-rev-35"><b>$1.41</b></td>
                 <td class="text-right" id="val-rev-80"><b>$1.41</b></td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem; font-size: 0.74rem; color: var(--gray-500);">• Average Point-to-Point Price (before tax)</td>
+                <td class="row-sub" style="padding-left: 1.1rem; font-size: 0.74rem; color: var(--gray-500);">• Average Point-to-Point Price (before tax)</td>
                 <td class="text-right" id="val-p2p-notax-15">$1.18</td>
                 <td class="text-right" id="val-p2p-notax-35">$1.18</td>
                 <td class="text-right" id="val-p2p-notax-80">$1.18</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem; font-size: 0.74rem; color: var(--gray-500);">• Home Delivery Fee (before tax)</td>
+                <td class="row-sub" style="padding-left: 1.1rem; font-size: 0.74rem; color: var(--gray-500);">• Home Delivery Fee (before tax)</td>
                 <td class="text-right" id="val-hd-notax-15">$0.23</td>
                 <td class="text-right" id="val-hd-notax-35">$0.23</td>
                 <td class="text-right" id="val-hd-notax-80">$0.23</td>
@@ -1045,46 +1236,46 @@
 
               <!-- I. OPERATION COSTS -->
               <tr class="row-group-head">
-                <td colspan="4"><i class="fa-solid fa-truck-fast" style="color: var(--primary);"></i> I. OPERATION COSTS (CHI PHÍ HOẠT ĐỘNG)</td>
+                <td colspan="4"><i class="fa-solid fa-truck-fast" style="color: var(--primary);"></i> I. OPERATION COSTS<span class="m-hide"> (CHI PHÍ HOẠT ĐỘNG)</span></td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">1. First Mile Salary (Pick up)</td>
+                <td style="padding-left: 1.1rem;" id="label-fm-row">1. First Mile Salary (Home pickup)</td>
                 <td class="text-right" id="val-fm-15">$0.30</td>
                 <td class="text-right" id="val-fm-35">$0.30</td>
                 <td class="text-right" id="val-fm-80">$0.30</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">2. Middle Mile Salary (Sorting at Megahub)</td>
+                <td style="padding-left: 1.1rem;">2. Middle Mile<span class="m-hide"> Salary</span> <span class="m-hide">(Sorting at Megahub)</span><span class="m-show"> (Sorting)</span></td>
                 <td class="text-right" id="val-mm-15">$0.15</td>
                 <td class="text-right" id="val-mm-35">$0.15</td>
                 <td class="text-right" id="val-mm-80">$0.15</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">3. Connection Expense (Linehaul)</td>
+                <td style="padding-left: 1.1rem;">3. Connection<span class="m-hide"> Expense</span> (Linehaul)</td>
                 <td class="text-right" style="color: var(--primary); font-weight: 800;" id="val-connect-15">$0.92</td>
                 <td class="text-right" style="color: var(--warning); font-weight: 800;" id="val-connect-35">$0.39</td>
                 <td class="text-right" style="color: var(--success); font-weight: 800;" id="val-connect-80">$0.17</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">4. Last Mile Salary (Delivery)</td>
+                <td style="padding-left: 1.1rem;">4. Last Mile<span class="m-hide"> Salary</span> (Delivery)</td>
                 <td class="text-right" id="val-lm-15">$0.30</td>
                 <td class="text-right" id="val-lm-35">$0.30</td>
                 <td class="text-right" id="val-lm-80">$0.30</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">5. Tuk tuk Expense (&gt;5kg &amp; Home Delivery)</td>
+                <td style="padding-left: 1.1rem;">5. Tuk tuk<span class="m-hide"> Expense (&gt;5kg &amp; Home Delivery)</span></td>
                 <td class="text-right" style="color: var(--danger); font-weight: 700;" id="val-tuktuk-15">$0.18</td>
                 <td class="text-right" style="color: var(--danger); font-weight: 700;" id="val-tuktuk-35">$0.18</td>
                 <td class="text-right" style="color: var(--danger); font-weight: 700;" id="val-tuktuk-80">$0.18</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">6. Sales Commission (3%)</td>
+                <td style="padding-left: 1.1rem;">6. <span class="m-hide">Sales </span>Commission (3%)</td>
                 <td class="text-right" id="val-comm-15">$0.04</td>
                 <td class="text-right" id="val-comm-35">$0.04</td>
                 <td class="text-right" id="val-comm-80">$0.04</td>
               </tr>
               <tr class="row-total-op">
-                <td><b>TOTAL OPERATION COST (USD)</b></td>
+                <td><b>TOTAL OPERATION COST<span class="m-hide"> (USD)</span></b></td>
                 <td class="text-right" id="val-opcost-15"><b>$1.89</b></td>
                 <td class="text-right" id="val-opcost-35"><b>$1.36</b></td>
                 <td class="text-right" id="val-opcost-80"><b>$1.14</b></td>
@@ -1093,8 +1284,8 @@
               <!-- PROFIT TIER 1 -->
               <tr class="row-profit-tier1">
                 <td>
-                  <div style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900);">PROFIT AFTER OPERATION COST</div>
-                  <div style="font-size: 0.68rem; color: var(--gray-500); font-weight: 600;">Lợi nhuận sau chi phí hoạt động</div>
+                  <div style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900);">PROFIT AFTER OP<span class="m-hide">ERATION</span> COST</div>
+                  <div class="m-hide" style="font-size: 0.68rem; color: var(--gray-500); font-weight: 600;">Lợi nhuận sau chi phí hoạt động</div>
                 </td>
                 <td class="text-right" id="val-profit-op-15">
                   <span class="profit-pill-lg pill-red">-$0.48</span>
@@ -1109,34 +1300,34 @@
 
               <!-- II. SUPPORT COSTS -->
               <tr class="row-group-head">
-                <td colspan="4"><i class="fa-solid fa-headset" style="color: var(--primary);"></i> II. SUPPORT COSTS (CHI PHÍ HỖ TRỢ / QUẢN LÝ)</td>
+                <td colspan="4"><i class="fa-solid fa-headset" style="color: var(--primary);"></i> II. SUPPORT COSTS<span class="m-hide"> (CHI PHÍ HỖ TRỢ / QUẢN LÝ)</span></td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">1. Fixed Salary of Service Point</td>
+                <td style="padding-left: 1.1rem;">1. <span class="m-hide">Fixed Salary of </span>Service Point</td>
                 <td class="text-right" id="val-sup-fixed-15">$0.17</td>
                 <td class="text-right" id="val-sup-fixed-35">$0.17</td>
                 <td class="text-right" id="val-sup-fixed-80">$0.17</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">2. General Management Expense (10%)</td>
+                <td style="padding-left: 1.1rem;">2. Management<span class="m-hide"> Expense</span> (10%)</td>
                 <td class="text-right" id="val-sup-mgmt-15">$0.26</td>
                 <td class="text-right" id="val-sup-mgmt-35">$0.26</td>
                 <td class="text-right" id="val-sup-mgmt-80">$0.26</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">3. Marketing Expense (3%)</td>
+                <td style="padding-left: 1.1rem;">3. Marketing<span class="m-hide"> Expense</span> (3%)</td>
                 <td class="text-right" id="val-sup-mkt-15">$0.08</td>
                 <td class="text-right" id="val-sup-mkt-35">$0.08</td>
                 <td class="text-right" id="val-sup-mkt-80">$0.08</td>
               </tr>
               <tr>
-                <td style="padding-left: 1.1rem;">4. Other Expense (5%)</td>
+                <td style="padding-left: 1.1rem;">4. Other<span class="m-hide"> Expense</span> (5%)</td>
                 <td class="text-right" id="val-sup-other-15">$0.13</td>
                 <td class="text-right" id="val-sup-other-35">$0.13</td>
                 <td class="text-right" id="val-sup-other-80">$0.13</td>
               </tr>
               <tr class="row-total-sup">
-                <td><b>TOTAL SUPPORT COST (USD)</b></td>
+                <td><b>TOTAL SUPPORT COST<span class="m-hide"> (USD)</span></b></td>
                 <td class="text-right" id="val-supcost-15"><b>$0.63</b></td>
                 <td class="text-right" id="val-supcost-35"><b>$0.63</b></td>
                 <td class="text-right" id="val-supcost-80"><b>$0.63</b></td>
@@ -1145,8 +1336,8 @@
               <!-- PROFIT TIER 2: FINAL NET PROFIT (EXTRA PROMINENT) -->
               <tr class="row-profit-tier2">
                 <td>
-                  <div style="font-size: 0.94rem; font-weight: 900; color: var(--primary-dark);">PROFIT AFTER OPERATION &amp; SUPPORT COST</div>
-                  <div style="font-size: 0.7rem; color: var(--gray-600); font-weight: 700;">Lợi nhuận ròng sau toàn bộ chi phí</div>
+                  <div style="font-size: 0.94rem; font-weight: 900; color: var(--primary-dark);">PROFIT AFTER OP<span class="m-hide">ERATION</span> &amp; SUPPORT<span class="m-hide"> COST</span></div>
+                  <div class="m-hide" style="font-size: 0.7rem; color: var(--gray-600); font-weight: 700;">Lợi nhuận ròng sau toàn bộ chi phí</div>
                 </td>
                 <td class="text-right" id="val-profit-final-15">
                   <span class="profit-pill-xl pill-red">-$1.11</span>
@@ -1173,21 +1364,14 @@
         <div class="accordion-content" id="reference-drawer">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;">
             <div>
-              <div style="font-weight: 800; font-size: 0.76rem; margin-bottom: 4px; color: var(--gray-800);">Official Public Tariff Schedule</div>
+              <div style="font-weight: 800; font-size: 0.76rem; margin-bottom: 4px; color: var(--gray-800);" id="tariff-table-title">Official Public Tariff Schedule</div>
               <table class="compact-table" id="table-public-tariffs">
-                <thead>
-                  <tr>
-                    <th>Tier</th>
-                    <th class="text-right">Intra</th>
-                    <th class="text-right">PNP <=> Prov</th>
-                    <th class="text-right">Prov <=> Prov</th>
-                  </tr>
-                </thead>
+                <thead id="thead-public-tariffs"></thead>
                 <tbody id="tbody-public-tariffs"></tbody>
               </table>
             </div>
             <div>
-              <div style="font-weight: 800; font-size: 0.76rem; margin-bottom: 4px; color: var(--gray-800);">25 Provinces Volume & Distance</div>
+              <div style="font-weight: 800; font-size: 0.76rem; margin-bottom: 4px; color: var(--gray-800);" id="dist-table-title">25 Provinces Volume & Distance</div>
               <table class="compact-table" id="table-provinces">
                 <thead>
                   <tr>
@@ -1196,6 +1380,7 @@
                     <th>Hub (km)</th>
                     <th>Orders</th>
                     <th>Share</th>
+                    <th class="text-right">Price</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-provinces"></tbody>
@@ -1222,7 +1407,7 @@
       { no: 2, name: "Stung Treng", code: "STU", center: "Stung Treng", distToHub: 480, orders: 1665 },
       { no: 3, name: "Kandal", code: "KAN", center: "Ta Khmau", distToHub: 15, orders: 2948 },
       { no: 4, name: "Kampong Chhnang", code: "CHH", center: "Kampong Chhnang", distToHub: 91, orders: 1859 },
-      { no: 5, name: "Phnom Penh", code: "PNP", center: "Megahub", distToHub: Math.sqrt(678 / Math.PI) / 2, orders: 19260 },
+      { no: 5, name: "Phnom Penh", code: "PNP", center: "Megahub", distToHub: Math.sqrt(678 / 3.14) / 2, /* Excel F39: SQRT(678/3.14)/2 */ orders: 19260 },
       { no: 6, name: "Koh Kong", code: "KOH", center: "Krong Koh Kong", distToHub: 270, orders: 1509 },
       { no: 7, name: "Battambang", code: "BAT", center: "Battambang", distToHub: 290, orders: 4795 },
       { no: 8, name: "Takeo", code: "TAK", center: "Doun Kaev", distToHub: 78, orders: 2673 },
@@ -1256,6 +1441,60 @@
       { maxW: 100, label: "Over 80 – 100 kg", intraPrice: 7.28, pnpProvPrice: 10.74, interProvPrice: 16.12 }
     ];
 
+    // ===== SMALL PARCEL TARIFFS (Price list docx – Part I & II) =====
+    // Each row: [0–1 kg, >1–2 kg, >2–3 kg, each additional 1 kg]; weight rounded UP to 1 kg
+    // Part I – Phnom Penh to Provinces (by destination group)
+    const SMALL_PNP_GROUPS = [
+      { key: "G0", label: "Phnom Penh, Kandal", codes: ["PNP", "KAN"], p: [0.99, 0.99, 0.99, 0.10] },
+      { key: "G1", label: "Group 1 (KAM, TBK, SVA, CHA, CHH, PRE, TAK, SPE)", codes: ["KAM", "TBK", "SVA", "CHA", "CHH", "PRE", "TAK", "SPE"], p: [1.09, 1.23, 1.36, 0.12] },
+      { key: "G2", label: "Group 2 (KOH, BAT, KRA, SIH, PUR, THO, KEP)", codes: ["KOH", "BAT", "KRA", "SIH", "PUR", "THO", "KEP"], p: [1.23, 1.36, 1.48, 0.15] },
+      { key: "G3", label: "Group 3 (ROT, ODD, MON, STU, PAI, BAN, SIE, PRH)", codes: ["ROT", "ODD", "MON", "STU", "PAI", "BAN", "SIE", "PRH"], p: [1.36, 1.48, 1.60, 0.17] }
+    ];
+    // Part II – Provinces to Provinces (by route category)
+    const SMALL_PROV_CATS = [
+      { key: "IN",    label: "In province",   p: [1.11, 1.11, 1.11, 0.10] },
+      { key: "PNP",   label: "To Phnom Penh", p: [1.23, 1.36, 1.48, 0.12] },
+      { key: "REG",   label: "In region",     p: [1.48, 1.73, 1.98, 0.17] },
+      { key: "NEAR",  label: "Near region",   p: [1.73, 2.10, 2.47, 0.20] },
+      { key: "OTHER", label: "Other region",  p: [2.47, 2.72, 2.96, 0.25] }
+    ];
+    const ZONES = {
+      PNP: 1, KAN: 1, KAM: 1, SVA: 1, CHH: 1, PRE: 1, TAK: 1, SPE: 1, CHA: 1, TBK: 1, SIH: 1, KEP: 1,
+      PUR: 2, PAI: 2, KOH: 2, BAT: 2, BAN: 2,
+      SIE: 3, ODD: 3, PRH: 3, THO: 3,
+      ROT: 4, MON: 4, STU: 4, KRA: 4
+    };
+
+    let serviceType = "parcel"; // "parcel" = Part III (hàng kiện) | "small" = Part I/II (hàng nhỏ)
+
+    function smallBillableKg(weight) { return Math.max(1, Math.ceil(weight - 1e-9)); }
+
+    function smallRowPrice(row, weight) {
+      const kg = smallBillableKg(weight);
+      if (kg <= 3) return row[kg - 1];
+      return row[2] + (kg - 3) * row[3];
+    }
+
+    // Small parcel route category / group for origin -> destination
+    function smallRouteRow(originCode, destCode) {
+      if (originCode === "PNP") {
+        return SMALL_PNP_GROUPS.find(g => g.codes.includes(destCode));
+      }
+      if (destCode === originCode) return SMALL_PROV_CATS[0];
+      if (destCode === "PNP") return SMALL_PROV_CATS[1];
+      const zo = ZONES[originCode], zd = ZONES[destCode];
+      if (zo === zd) return SMALL_PROV_CATS[2];
+      if (zo === 1 || zd === 1) return SMALL_PROV_CATS[3];
+      return SMALL_PROV_CATS[4];
+    }
+
+    function setServiceType(val) {
+      serviceType = val;
+      document.getElementById("btn-svc-parcel").classList.toggle("active", val === "parcel");
+      document.getElementById("btn-svc-small").classList.toggle("active", val === "small");
+      calculateSTA();
+    }
+
     // Model Constants updated per Ver 6.11
     const TOTAL_SORTING_SALARY = 10814.93 * (1 + 1/12); // 11716.174
     const TOTAL_BILLS_SORTED = 77760;
@@ -1267,13 +1506,37 @@
 
     let isHomeDelivery = true;
 
+    // Sending method – First Mile base cost per order (USD, before heavy bonus)
+    // Source: Excel Ver 6.11, sheet 'Salary of FM, LM' row 10 – Nhận tại nhà 0.20 (E10), Nhận tại quầy 0.04 (F10).
+    // Heavy bonus (+0.10 >5–30kg, +0.30 >30kg, rows 11–12) applied to both. Home pickup: NO tuk tuk (confirmed by user).
+    const FM_BASE_HOME_PICKUP = 0.20;
+    const FM_BASE_COUNTER = 0.04;
+    let isHomePickup = true;
+
+    function setPickup(val) {
+      isHomePickup = val;
+      document.getElementById("btn-pickup-home").classList.toggle("active", isHomePickup);
+      document.getElementById("btn-pickup-counter").classList.toggle("active", !isHomePickup);
+      calculateSTA();
+    }
+
     // Zoom / Screen Scaling logic
     function setScale(scaleVal) {
       const container = document.getElementById("main-view-container");
       container.style.transform = `scale(${scaleVal})`;
     }
 
+    const isMobile = () => window.matchMedia("(max-width: 640px)").matches;
+
+    function setMobileTab(tab) {
+      document.body.classList.toggle("m-show-result", tab === "result");
+      document.getElementById("m-tab-input").classList.toggle("active", tab === "input");
+      document.getElementById("m-tab-result").classList.toggle("active", tab === "result");
+      window.scrollTo(0, 0);
+    }
+
     function autoFitHeight() {
+      if (isMobile()) { setScale(1.0); return; }
       const availableH = window.innerHeight - 55; // minus navbar and margins
       const reportElem = document.getElementById("word-capture-report");
       const currentH = reportElem ? reportElem.offsetHeight + 40 : 680;
@@ -1313,13 +1576,17 @@
     function toggleRatioOption() {
       const isCustom = document.getElementById("ratio-opt-custom").checked;
       const customBox = document.getElementById("custom-ratio-box");
-      if (isCustom) {
-        customBox.classList.add("show");
-      } else {
-        customBox.classList.remove("show");
-      }
+      customBox.classList.toggle("show", isCustom);
       calculateSTA();
+      autoFitHeight();
     }
+
+    function getPnpPctInput() {
+      let v = parseFloat(document.getElementById("input-pnp-pct").value);
+      if (isNaN(v)) v = 0;
+      return Math.max(0, Math.min(100, v));
+    }
+
 
     function toggleAccordion(contentId, iconId) {
       const content = document.getElementById(contentId);
@@ -1337,7 +1604,10 @@
 
       const isPNPOrigin = (originName === "Phnom Penh");
 
-      // 1. Determine Tier accurately: 3kg, 4kg, 5kg ALL belong to "From 0 – 5 kg"
+      const isSmall = (serviceType === "small");
+      const originCode = (PROVINCES_DATA.find(p => p.name === originName) || { code: "BAT" }).code;
+
+      // 1. Part III (parcel) tier: 3kg, 4kg, 5kg ALL belong to "From 0 – 5 kg"
       let currentTier = null;
       for (let i = 0; i < PRICE_LIST.length; i++) {
         if (weight <= PRICE_LIST[i].maxW) {
@@ -1356,23 +1626,48 @@
           interProvPrice: 16.12 + (extraKg * 0.20)
         };
       }
-      document.getElementById("weight-tier-text").textContent = `Tier: ${currentTier.label}`;
+      const billKg = smallBillableKg(weight);
+      const tierLabel = isSmall
+        ? (billKg <= 3 ? `Small ${billKg - 1}–${billKg} kg` : `Small 3 kg + ${billKg - 3} kg`)
+        : currentTier.label;
+      document.getElementById("weight-tier-text").textContent = `Tier: ${tierLabel}`;
 
-      // Render Public Tariff Table
+      // Render Public Tariff Table (active part only)
+      const theadTariffs = document.getElementById("thead-public-tariffs");
       const tbodyTariffs = document.getElementById("tbody-public-tariffs");
+      const activeTag = '<span style="font-size:0.65rem; color:var(--primary); font-weight:700;">(ACTIVE)</span>';
       tbodyTariffs.innerHTML = "";
-      PRICE_LIST.forEach(t => {
-        const isCurrent = (t.label === currentTier.label);
-        const tr = document.createElement("tr");
-        if (isCurrent) tr.classList.add("highlight-active-tier");
-        tr.innerHTML = `
-          <td><b>${t.label}</b> ${isCurrent ? '<span style="font-size:0.65rem; color:var(--primary); font-weight:700;">(ACTIVE)</span>' : ''}</td>
-          <td class="text-right">$${t.intraPrice.toFixed(2)}</td>
-          <td class="text-right">$${t.pnpProvPrice.toFixed(2)}</td>
-          <td class="text-right">$${t.interProvPrice.toFixed(2)}</td>
-        `;
-        tbodyTariffs.appendChild(tr);
-      });
+      if (!isSmall) {
+        document.getElementById("tariff-table-title").textContent = "Part III – Parcel Tariff (Hàng kiện)";
+        theadTariffs.innerHTML = `<tr><th>Tier</th><th class="text-right">Intra</th><th class="text-right">PNP <=> Prov</th><th class="text-right">Prov <=> Prov</th></tr>`;
+        PRICE_LIST.forEach(t => {
+          const isCurrent = (t.label === currentTier.label);
+          const tr = document.createElement("tr");
+          if (isCurrent) tr.classList.add("highlight-active-tier");
+          tr.innerHTML = `
+            <td><b>${t.label}</b> ${isCurrent ? activeTag : ''}</td>
+            <td class="text-right">$${t.intraPrice.toFixed(2)}</td>
+            <td class="text-right">$${t.pnpProvPrice.toFixed(2)}</td>
+            <td class="text-right">$${t.interProvPrice.toFixed(2)}</td>
+          `;
+          tbodyTariffs.appendChild(tr);
+        });
+      } else {
+        const rows = (originCode === "PNP") ? SMALL_PNP_GROUPS : SMALL_PROV_CATS;
+        document.getElementById("tariff-table-title").textContent = (originCode === "PNP")
+          ? "Part I – Small Parcel: Phnom Penh to Provinces"
+          : "Part II – Small Parcel: Provinces to Provinces";
+        theadTariffs.innerHTML = `<tr><th>Route</th><th class="text-right">0–1kg</th><th class="text-right">1–2kg</th><th class="text-right">2–3kg</th><th class="text-right">+1kg</th><th class="text-right">@${billKg}kg</th></tr>`;
+        rows.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><b>${r.label}</b></td>
+            ${r.p.map(v => `<td class="text-right">$${v.toFixed(2)}</td>`).join("")}
+            <td class="text-right highlight-active-tier">$${smallRowPrice(r.p, weight).toFixed(2)}</td>
+          `;
+          tbodyTariffs.appendChild(tr);
+        });
+      }
 
       // 2. Differentiate Public Price Based on Origin
       let publicPriceToProv = 0;
@@ -1402,9 +1697,18 @@
 
       // Update Context Strip
       document.getElementById("strip-origin").textContent = originName;
-      document.getElementById("strip-weight").textContent = `${weight.toFixed(1)} kg (${currentTier.label})`;
+      document.getElementById("strip-weight").textContent = isSmall
+        ? `${weight.toFixed(1)} kg · Small parcel (${billKg} kg billable)`
+        : `${weight.toFixed(1)} kg · Parcel (${currentTier.label})`;
+
+      // Public price to one destination province, per service type
+      const publicPriceTo = (destCode) => {
+        if (isSmall) return smallRowPrice(smallRouteRow(originCode, destCode).p, weight);
+        return destCode === "PNP" ? publicPriceToPNP : publicPriceToProv; // Part III (unchanged rule)
+      };
       document.getElementById("strip-p2p").textContent = `$${p2pPrice.toFixed(2)} USD`;
-      document.getElementById("strip-delivery").textContent = isHomeDelivery ? "Yes (+$0.25 USD)" : "No (Counter)";
+      document.getElementById("strip-delivery").innerHTML =
+        `Pickup: ${isHomePickup ? "Home" : "Counter"}<br>Delivery: ${isHomeDelivery ? "Home (+$0.25)" : "Counter"}`;
 
       // 3. DESTINATION SHARE CALCULATION (OPTION 1 vs OPTION 2)
       const isCustomRatio = document.getElementById("ratio-opt-custom").checked;
@@ -1412,20 +1716,21 @@
       let provRatio = 1 - pnpRatio;
 
       if (isCustomRatio) {
-        let pnpInput = parseFloat(document.getElementById("input-pnp-pct").value);
-        if (isNaN(pnpInput)) pnpInput = 0;
-        pnpInput = Math.max(0, Math.min(100, pnpInput));
+        const pnpInput = getPnpPctInput();
         pnpRatio = pnpInput / 100;
         provRatio = 1 - pnpRatio;
-        document.getElementById("label-prov-pct").textContent = `${(provRatio * 100).toFixed(0)}%`;
-        document.getElementById("strip-dest-share").textContent = `Custom (${(pnpRatio * 100).toFixed(0)}% Phnom Penh / ${(provRatio * 100).toFixed(0)}% Provinces)`;
+        document.getElementById("label-prov-pct").textContent = `${+(provRatio * 100).toFixed(1)}%`;
+
+        document.getElementById("strip-dest-share").textContent =
+          `Custom (${+(pnpRatio * 100).toFixed(1)}% Phnom Penh / ${+(provRatio * 100).toFixed(1)}% Provinces)`;
       } else {
         document.getElementById("strip-dest-share").textContent = `Default (24.8% Phnom Penh)`;
       }
 
       // 4. Distance & Delivery Distribution Matrix
       const originProv = PROVINCES_DATA.find(p => p.name === originName) || PROVINCES_DATA[6];
-      const distOriginToHub = isPNPOrigin ? 0 : originProv.distToHub;
+      // Excel E35:E59 — origin center => Megahub (Phnom Penh origin = 7.35 km intra radius)
+      const distOriginToHub = originProv.distToHub;
 
       let totalWeightedDistance = 0;
       const tbody = document.getElementById("tbody-provinces");
@@ -1433,27 +1738,26 @@
 
       const totalOtherOrders = TOTAL_BILLS_SORTED - 19260; // 58500
 
+      // Network-average public price to the 24 provinces (volume-weighted, real order mix).
+      // Used for both Option 1 and Option 2 (Option 2 only changes the PNP / province split).
+      const avgProvPublicPrice = PROVINCES_DATA
+        .filter(p => p.code !== "PNP")
+        .reduce((s, p) => s + publicPriceTo(p.code) * (p.orders / totalOtherOrders), 0);
+
+      // Option 1 & 2: 24 provinces split by real network volume; Option 2 only changes PNP share
       PROVINCES_DATA.forEach(p => {
-        let distMegahubToProv = p.distToHub;
-        let totalMMDist = isPNPOrigin ? ((p.code === "PNP") ? p.distToHub : distMegahubToProv) : (distMegahubToProv + distOriginToHub);
-
-        let finalShare = 0;
-        if (p.code === "PNP") {
-          finalShare = pnpRatio;
-        } else {
-          finalShare = (p.orders / totalOtherOrders) * provRatio;
-        }
-
-        const weightedDist = totalMMDist * finalShare;
-        totalWeightedDistance += weightedDist;
+        const totalMMDist = p.distToHub + distOriginToHub;
+        const finalShare = (p.code === "PNP") ? pnpRatio : (p.orders / totalOtherOrders) * provRatio;
+        totalWeightedDistance += totalMMDist * finalShare;
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><b>${p.name}</b></td>
           <td>${p.code}</td>
-          <td>${typeof p.distToHub === 'number' ? p.distToHub.toFixed(1) : p.distToHub}</td>
+          <td>${p.distToHub.toFixed(1)}</td>
           <td>${p.orders.toLocaleString()}</td>
           <td>${(finalShare * 100).toFixed(1)}%</td>
+          <td class="text-right">$${publicPriceTo(p.code).toFixed(2)}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1461,7 +1765,8 @@
       const avgOrderDistance = totalWeightedDistance;
 
       // 5. Weighted Average Public Price (C11)
-      const avgPrice = (publicPriceToProv * provRatio) + (publicPriceToPNP * pnpRatio);
+      // = Σ share × public price per destination (Part III: same price for every province)
+      const avgPrice = (avgProvPublicPrice * provRatio) + (publicPriceTo("PNP") * pnpRatio);
 
       // 5. Discount Rate: 1 - (Price_want_to_sell / Average_price)
       const discountRate = avgPrice > 0 ? (1 - (p2pPrice / avgPrice)) : 0;
@@ -1473,7 +1778,9 @@
 
       // 7. OPERATION COSTS
       const heavyBonus = (weight <= 5) ? 0 : (weight > 30 ? 0.3 : 0.1);
-      const salaryFM = Math.round((0.2 + heavyBonus) * 100) / 100;
+      const salaryFM = Math.round(((isHomePickup ? FM_BASE_HOME_PICKUP : FM_BASE_COUNTER) + heavyBonus) * 100) / 100;
+      document.getElementById("label-fm-row").innerHTML =
+        `1. First Mile<span class="m-hide"> Salary</span> (${isHomePickup ? "Home pickup" : "Counter<span class=\"m-hide\"> drop-off</span>"})`;
       const salaryMM = Math.round(MM_SORTING_UNIT_COST * 100) / 100; // 0.15
 
       const calcConnectExpense = (capacityKg) => {
@@ -1496,16 +1803,16 @@
       const opCost80 = Math.round((salaryFM + salaryMM + connect80 + salaryLM + tuktukExpense + commission) * 100) / 100;
 
       // 8. PROFIT TIER 1: After Operation Cost
-      const profitOp15 = Math.round((avgPriceBeforeTax + homeDeliveryBeforeTax - opCost15) * 100) / 100;
-      const profitOp35 = Math.round((avgPriceBeforeTax + homeDeliveryBeforeTax - opCost35) * 100) / 100;
-      const profitOp80 = Math.round((avgPriceBeforeTax + homeDeliveryBeforeTax - opCost80) * 100) / 100;
+      const profitOp15 = Math.round((avgPriceBeforeTax + homeDeliveryFee / VAT_RATE - opCost15) * 100) / 100; // Excel C22: ROUND(C14 + C6/1.1 - C15, 2)
+      const profitOp35 = Math.round((avgPriceBeforeTax + homeDeliveryFee / VAT_RATE - opCost35) * 100) / 100; // Excel C22: ROUND(C14 + C6/1.1 - C15, 2)
+      const profitOp80 = Math.round((avgPriceBeforeTax + homeDeliveryFee / VAT_RATE - opCost80) * 100) / 100; // Excel C22: ROUND(C14 + C6/1.1 - C15, 2)
 
       // 9. SUPPORT COSTS
       const supFixedSP = 0.17;
-      const supManagement = Math.round((0.10 * avgPrice) * 100) / 100;
-      const supMarketing = Math.round((0.03 * avgPrice) * 100) / 100;
-      const supOther = Math.round((0.05 * avgPrice) * 100) / 100;
-      const totalSupportCost = Math.round((supFixedSP + supManagement + supMarketing + supOther) * 100) / 100;
+      const supManagement = 0.10 * avgPrice; // Excel C26 (not rounded)
+      const supMarketing = 0.03 * avgPrice; // Excel C27
+      const supOther = 0.05 * avgPrice; // Excel C28
+      const totalSupportCost = supFixedSP + supManagement + supMarketing + supOther; // Excel C24
 
       // 10. PROFIT TIER 2: After Operation and Support Cost
       const profitFinal15 = Math.round((profitOp15 - totalSupportCost) * 100) / 100;
@@ -1591,7 +1898,7 @@
         const elem = document.getElementById(elemId);
         const sign = profit >= 0 ? "+" : "";
         const badgeClass = profit >= 0 ? `profit-pill-${sizeClass} pill-green` : `profit-pill-${sizeClass} pill-red`;
-        elem.innerHTML = `<span class="${badgeClass}">${sign}$${profit.toFixed(2)}</span>`;
+        elem.innerHTML = `<span class="${badgeClass}">${profit >= 0 ? "+" : "-"}$${Math.abs(profit).toFixed(2)}</span>`;
       };
 
       renderBadge("val-profit-op-15", profitOp15, "lg");
@@ -1625,7 +1932,17 @@
 
       
 
-      // Verdict box removed
+      // Mobile live summary
+      document.getElementById("m-sum-price").textContent = `$${finalPrice.toFixed(2)}`;
+      document.getElementById("m-sum-disc").textContent = `${(discountRate * 100).toFixed(1)}%`;
+      document.getElementById("m-sum-avg").textContent = `$${avgPrice.toFixed(2)}`;
+      const mCell = (id, v) => {
+        const el = document.getElementById(id);
+        el.textContent = `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(2)}`;
+        el.className = v >= 0 ? "pos" : "neg";
+      };
+      mCell("m-p1-15", profitOp15); mCell("m-p1-35", profitOp35); mCell("m-p1-80", profitOp80);
+      mCell("m-p2-15", profitFinal15); mCell("m-p2-35", profitFinal35); mCell("m-p2-80", profitFinal80);
     }
 
     // Toast Notification helper
@@ -1707,7 +2024,15 @@
         ["From Province (Origin)", origin, ""],
         ["Weight", parseFloat(weight), "kg"],
         ["Price Want To Sell (P2P)", parseFloat(p2p), "USD"],
+        ["Sending Method", isHomePickup ? "Home pickup (FM base $0.20 - Excel 6.11)" : "Counter drop-off (FM base $0.04 - Excel 6.11)", ""],
         ["Home Delivery", delivery, ""],
+        ["Service Type", serviceType === "small" ? "Small parcel (Part I/II)" : "Parcel (Part III)", ""],
+        ["Average Public Price", document.getElementById("kpi-avg-price-sub").textContent.replace("vs Average Public Price: ", ""), "USD"],
+        ["Destination Share", document.getElementById("ratio-opt-custom").checked ? "Option 2 - Custom" : "Option 1 - Metfone Express General (24.77% PNP)", ""],
+        ...(document.getElementById("ratio-opt-custom").checked
+          ? [["  % to Phnom Penh", getPnpPctInput(), "%"]]
+          : []),
+        ["Weighted Distance", document.getElementById("kpi-avg-distance").textContent, ""],
         [],
         ["FINANCIAL P&L BREAKDOWN", "1.5T TRUCK", "3.5T TRUCK", "8.0T TRUCK"],
         ["Net Customer Price (excl. VAT)", document.getElementById("val-rev-15").innerText, document.getElementById("val-rev-35").innerText, document.getElementById("val-rev-80").innerText],
